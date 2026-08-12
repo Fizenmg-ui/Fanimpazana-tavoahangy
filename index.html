@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>Fanipazana Tavoahangy</title>
+
+<style>
+
+/* =====================================================
+   BASE
+===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#fff;
+
+    background:
+        radial-gradient(circle at 15% 10%,#124d78,transparent 35%),
+        radial-gradient(circle at 85% 90%,#651950,transparent 35%),
+        linear-gradient(135deg,#030711,#11182b,#190a20);
+}
+
+
+/* =====================================================
+   PARTICULES
+===================================================== */
+
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:#fff;
+    opacity:.45;
+
+    animation:
+        floatParticle 7s linear infinite;
+}
+
+@keyframes floatParticle{
+
+    from{
+        transform:translateY(110vh);
+    }
+
+    to{
+        transform:translateY(-10vh);
+    }
+
+}
+
+
+/* =====================================================
+   ECRAN DE DEMARRAGE
+===================================================== */
+
+.start-screen{
+    position:fixed;
+    inset:0;
+    z-index:100;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:rgba(2,6,18,.96);
+    backdrop-filter:blur(15px);
+
+    transition:.5s;
+}
+
+.start-screen.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+.start-box{
+    width:100%;
+    max-width:500px;
+
+    padding:30px;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20,50,80,.96),
+            rgba(55,12,55,.96)
+        );
+
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:
+        0 0 50px rgba(0,220,255,.25);
+}
+
+.start-logo{
+    font-size:30px;
+    font-weight:900;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 30px #00eaff;
+
+    margin-bottom:8px;
+}
+
+.start-subtitle{
+    font-size:10px;
+    letter-spacing:2px;
+    opacity:.6;
+    margin-bottom:25px;
+}
+
+.input-group{
+    text-align:left;
+    margin-bottom:16px;
+}
+
+.input-group label{
+    display:block;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.input-group input{
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    outline:none;
+
+    background:rgba(0,0,0,.3);
+
+    color:#fff;
+
+    font-size:17px;
+}
+
+.input-group input:focus{
+    border-color:#00eaff;
+
+    box-shadow:
+        0 0 15px rgba(0,234,255,.3);
+}
+
+.start-button{
+    width:100%;
+
+    padding:16px;
+
+    border:0;
+    border-radius:50px;
+
+    color:#fff;
+
+    font-size:17px;
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            90deg,
+            #007dff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,220,255,.4);
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   APPLICATION
+===================================================== */
+
+.game{
+    position:relative;
+    z-index:1;
+
+    width:100%;
+    max-width:1100px;
+
+    min-height:100vh;
+
+    margin:auto;
+
+    padding:
+        10px
+        12px
+        42px;
+
+    display:flex;
+    flex-direction:column;
+}
+
+
+/* =====================================================
+   TITRE
+===================================================== */
+
+header{
+    text-align:center;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:900;
+
+    text-shadow:
+        0 0 12px #00eaff;
+}
+
+.subtitle{
+    font-size:9px;
+    letter-spacing:2px;
+    opacity:.6;
+    margin-top:3px;
+}
+
+
+/* =====================================================
+   SCORE
+===================================================== */
+
+.scoreboard{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+
+    margin:9px 0;
+}
+
+.player{
+    width:210px;
+
+    padding:8px;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.player.active{
+    transform:scale(1.05);
+
+    border-color:#00eaff;
+
+    box-shadow:
+        0 0 18px #00eaff;
+}
+
+.player h2{
+    font-size:14px;
+
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.score{
+    font-size:32px;
+    font-weight:bold;
+}
+
+#p1 .score{
+    color:#00eaff;
+}
+
+#p2 .score{
+    color:#ff4fd8;
+}
+
+
+/* =====================================================
+   ARENA
+===================================================== */
+
+.arena{
+    position:relative;
+
+    flex:1;
+
+    min-height:370px;
+
+    overflow:hidden;
+
+    border-radius:30px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #29445c,
+            #0a101b 70%
+        );
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        inset 0 0 60px rgba(0,0,0,.7);
+}
+
+.message{
+    position:absolute;
+
+    top:10px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    font-size:18px;
+    font-weight:bold;
+
+    z-index:20;
+}
+
+.timer-info{
+    position:absolute;
+
+    top:40px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    font-size:12px;
+
+    opacity:.7;
+
+    z-index:20;
+}
+
+.result{
+    position:absolute;
+
+    top:72px;
+    left:50%;
+
+    transform:
+        translateX(-50%)
+        scale(.7);
+
+    opacity:0;
+
+    font-size:30px;
+    font-weight:900;
+
+    white-space:nowrap;
+
+    z-index:30;
+
+    transition:.3s;
+}
+
+.result.show{
+    opacity:1;
+
+    transform:
+        translateX(-50%)
+        scale(1);
+}
+
+
+/* =====================================================
+   SOL
+===================================================== */
+
+.ground{
+    position:absolute;
+
+    left:5%;
+    right:5%;
+
+    bottom:24px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#050505;
+}
+
+.floor{
+    position:absolute;
+
+    left:5%;
+    right:5%;
+
+    bottom:34px;
+
+    height:7px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00eaff,
+            #ff4fd8,
+            transparent
+        );
+
+    box-shadow:
+        0 0 20px #00eaff;
+}
+
+
+/* =====================================================
+   TAVOAHANGY
+===================================================== */
+
+.bottle{
+    position:absolute;
+
+    left:50%;
+    bottom:39px;
+
+    width:65px;
+    height:135px;
+
+    transform:
+        translateX(-50%)
+        rotate(0deg);
+
+    transform-origin:50% 90%;
+
+    z-index:10;
+
+    filter:
+        drop-shadow(
+            0 10px 8px
+            rgba(0,0,0,.6)
+        );
+}
+
+.bottle-water{
+    position:absolute;
+
+    left:8px;
+    bottom:5px;
+
+    width:49px;
+    height:70px;
+
+    overflow:hidden;
+
+    border-radius:
+        10px
+        10px
+        8px
+        8px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(100,240,255,.75),
+            rgba(0,100,220,.8)
+        );
+
+    z-index:1;
+}
+
+.water-surface{
+    position:absolute;
+
+    top:0;
+    left:-10%;
+
+    width:120%;
+    height:6px;
+
+    border-radius:50%;
+
+    background:
+        rgba(220,250,255,.8);
+
+    animation:
+        wave 1s
+        ease-in-out
+        infinite alternate;
+}
+
+@keyframes wave{
+
+    from{
+        transform:translateX(-4px);
+    }
+
+    to{
+        transform:translateX(4px);
+    }
+
+}
+
+.bottle-body{
+    position:absolute;
+
+    left:5px;
+    bottom:0;
+
+    width:55px;
+    height:105px;
+
+    border-radius:
+        16px
+        16px
+        12px
+        12px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,255,255,.1),
+            rgba(120,240,255,.35),
+            rgba(255,255,255,.1)
+        );
+
+    border:
+        2px solid
+        rgba(160,255,255,.8);
+
+    z-index:2;
+}
+
+.bottle-body::after{
+    content:"";
+
+    position:absolute;
+
+    top:15px;
+    left:8px;
+
+    width:7px;
+    height:60px;
+
+    border-radius:10px;
+
+    background:
+        rgba(255,255,255,.5);
+}
+
+.bottle-neck{
+    position:absolute;
+
+    left:20px;
+    bottom:98px;
+
+    width:25px;
+    height:30px;
+
+    border-left:
+        2px solid
+        rgba(150,255,255,.8);
+
+    border-right:
+        2px solid
+        rgba(150,255,255,.8);
+
+    background:
+        rgba(80,220,255,.25);
+
+    z-index:2;
+}
+
+.bottle-cap{
+    position:absolute;
+
+    left:19px;
+    bottom:124px;
+
+    width:27px;
+    height:9px;
+
+    border-radius:4px;
+
+    background:#d7ffff;
+
+    box-shadow:
+        0 0 8px #00eaff;
+
+    z-index:3;
+}
+
+
+/* =====================================================
+   ZONE BOUTON + CERCLE DE PUISSANCE
+===================================================== */
+
+.launch-zone{
+
+    position:relative;
+
+    width:170px;
+    height:170px;
+
+    margin:
+        8px auto
+        2px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+}
+
+
+/* -----------------------------------------------------
+   CERCLE DE FOND
+----------------------------------------------------- */
+
+.power-circle{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.04);
+
+    box-shadow:
+        0 0 15px
+        rgba(0,234,255,.2);
+
+}
+
+
+/* -----------------------------------------------------
+   SVG PROGRESS
+----------------------------------------------------- */
+
+.progress-svg{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    transform:
+        rotate(-90deg);
+
+    pointer-events:none;
+
+    z-index:5;
+}
+
+.progress-bg{
+
+    fill:none;
+
+    stroke:
+        rgba(255,255,255,.10);
+
+    stroke-width:8;
+}
+
+.progress-bar{
+
+    fill:none;
+
+    stroke:#00eaff;
+
+    stroke-width:8;
+
+    stroke-linecap:round;
+
+    stroke-dasharray:471;
+
+    stroke-dashoffset:471;
+
+    filter:
+        drop-shadow(
+            0 0 7px #00eaff
+        );
+
+    transition:
+        stroke .1s;
+}
+
+
+/* =====================================================
+   INDICATEUR IDEAL
+===================================================== */
+
+.ideal-marker{
+
+    position:absolute;
+
+    inset:8px;
+
+    border-radius:50%;
+
+    border:
+        2px dashed
+        rgba(0,255,150,.25);
+
+    pointer-events:none;
+
+    z-index:2;
+}
+
+
+/* =====================================================
+   BOUTON
+===================================================== */
+
+.launch-button{
+
+    position:relative;
+
+    z-index:10;
+
+    width:125px;
+    height:125px;
+
+    border-radius:50%;
+
+    border:
+        3px solid
+        #7df8ff;
+
+    color:#fff;
+
+    font-size:16px;
+    font-weight:900;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #35eaff,
+            #0077cc 45%,
+            #06294d
+        );
+
+    box-shadow:
+        0 0 20px #00eaff,
+        0 0 50px
+        rgba(0,234,255,.5),
+        inset 0 0 20px
+        rgba(255,255,255,.3);
+
+    cursor:pointer;
+
+    touch-action:manipulation;
+
+    user-select:none;
+
+    transition:.08s;
+}
+
+.launch-button:active,
+.launch-button.holding{
+
+    transform:scale(.91);
+
+    box-shadow:
+        0 0 15px #ff4fd8,
+        0 0 50px
+        rgba(255,79,216,.6),
+        inset 0 0 30px
+        rgba(255,255,255,.3);
+}
+
+.launch-button span{
+    display:block;
+
+    font-size:11px;
+
+    margin-top:5px;
+}
+
+
+/* =====================================================
+   TEXTE PUISSANCE
+===================================================== */
+
+.press-text{
+
+    position:absolute;
+
+    bottom:-20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:180px;
+
+    text-align:center;
+
+    font-size:11px;
+
+    font-weight:bold;
+
+    color:#7df8ff;
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+.controls{
+    display:flex;
+    justify-content:center;
+
+    margin-top:2px;
+}
+
+.reset-button{
+
+    border:0;
+
+    border-radius:30px;
+
+    padding:8px 20px;
+
+    color:#fff;
+
+    font-weight:bold;
+
+    background:
+        rgba(255,255,255,.1);
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   ECRAN MPANDRESY
+===================================================== */
+
+.winner{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:200;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:
+        rgba(0,0,0,.86);
+
+    backdrop-filter:blur(10px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+}
+
+.winner.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.winner-box{
+
+    width:90%;
+    max-width:500px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #142c4b,
+            #3b123d
+        );
+
+    box-shadow:
+        0 0 60px
+        rgba(0,220,255,.3);
+}
+
+.winner-box h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.winner-box p{
+    font-size:19px;
+    margin-bottom:25px;
+}
+
+.winner-button{
+
+    border:0;
+
+    border-radius:40px;
+
+    padding:14px 25px;
+
+    color:#fff;
+
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            90deg,
+            #007dff,
+            #00d9ff
+        );
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   COPYRIGHT
+===================================================== */
+
+.copyright{
+
+    position:fixed;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+
+    padding:6px 10px;
+
+    text-align:center;
+
+    font-size:9px;
+
+    letter-spacing:.5px;
+
+    color:
+        rgba(255,255,255,.55);
+
+    background:
+        rgba(3,8,18,.9);
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.08);
+
+    backdrop-filter:blur(8px);
+
+    z-index:500;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .logo{
+        font-size:22px;
+    }
+
+    .arena{
+        min-height:350px;
+    }
+
+    .player{
+        width:46%;
+    }
+
+    .score{
+        font-size:28px;
+    }
+
+    .launch-zone{
+        width:155px;
+        height:155px;
+    }
+
+    .launch-button{
+        width:115px;
+        height:115px;
+    }
+
+    .press-text{
+        bottom:-18px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PARTICULES
+===================================================== -->
+
+<div
+    class="particles"
+    id="particles">
+</div>
+
+
+<!-- =====================================================
+     ECRAN DE DEBUT
+===================================================== -->
+
+<div
+    class="start-screen"
+    id="startScreen">
+
+    <div class="start-box">
+
+        <div class="start-logo">
+            🍾 FANIPAZANA TAVOAHANGY
+        </div>
+
+        <div class="start-subtitle">
+            MPILALAO ROA • TAVOAHANGY MISY RANO
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                👤 ANARAN'NY MPILALAO 1
+            </label>
+
+            <input
+                id="player1Name"
+                maxlength="20"
+                placeholder="Anaran'ny mpilalao 1"
+                autocomplete="off">
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                👤 ANARAN'NY MPILALAO 2
+            </label>
+
+            <input
+                id="player2Name"
+                maxlength="20"
+                placeholder="Anaran'ny mpilalao 2"
+                autocomplete="off">
+
+        </div>
+
+
+        <button
+            class="start-button"
+            id="startButton">
+
+            🎮 HANOMBOKA NY LALAO
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LALAO
+===================================================== -->
+
+<div class="game">
+
+
+    <header>
+
+        <div class="logo">
+            🍾 FANIPAZANA TAVOAHANGY
+        </div>
+
+        <div class="subtitle">
+            TSINDRIO ARY TAZONY AMIN'NY FOTOANA METY
+        </div>
+
+    </header>
+
+
+    <!-- SCORE -->
+
+    <div class="scoreboard">
+
+
+        <div
+            class="player active"
+            id="p1">
+
+            <h2 id="player1Display">
+                MPILALAO 1
+            </h2>
+
+            <div
+                class="score"
+                id="score1">
+                0
+            </div>
+
+        </div>
+
+
+        <div
+            class="player"
+            id="p2">
+
+            <h2 id="player2Display">
+                MPILALAO 2
+            </h2>
+
+            <div
+                class="score"
+                id="score2">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         ARENA
+    ================================================== -->
+
+    <div class="arena">
+
+
+        <div
+            class="message"
+            id="message">
+            Anjaran'ny MPILALAO 1
+        </div>
+
+
+        <div
+            class="timer-info"
+            id="timerInfo">
+            Tsindrio ary tazomy kely...
+        </div>
+
+
+        <!-- TAVOAHANGY -->
+
+        <div
+            class="bottle"
+            id="bottle">
+
+
+            <div class="bottle-water">
+
+                <div
+                    class="water-surface">
+                </div>
+
+            </div>
+
+
+            <div class="bottle-body">
+            </div>
+
+
+            <div class="bottle-neck">
+            </div>
+
+
+            <div class="bottle-cap">
+            </div>
+
+        </div>
+
+
+        <!-- SOL -->
+
+        <div class="floor">
+        </div>
+
+        <div class="ground">
+        </div>
+
+
+        <!-- RESULTAT -->
+
+        <div
+            class="result"
+            id="result">
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         BOUTON + PROGRESSION EN CERCLE
+    ================================================== -->
+
+    <div class="launch-zone">
+
+
+        <div class="power-circle">
+        </div>
+
+
+        <!-- cercle indicateur -->
+
+        <div class="ideal-marker">
+        </div>
+
+
+        <!-- SVG -->
+
+        <svg
+            class="progress-svg"
+            viewBox="0 0 170 170">
+
+
+            <circle
+                class="progress-bg"
+                cx="85"
+                cy="85"
+                r="75">
+            </circle>
+
+
+            <circle
+                class="progress-bar"
+                id="progressBar"
+                cx="85"
+                cy="85"
+                r="75">
+            </circle>
+
+
+        </svg>
+
+
+        <!-- BOUTON -->
+
+        <button
+            class="launch-button"
+            id="launchButton">
+
+            🍾
+
+            <span>
+                TSINDRIO
+            </span>
+
+        </button>
+
+
+        <div
+            class="press-text"
+            id="pressText">
+
+            Vonona
+
+        </div>
+
+    </div>
+
+
+    <!-- RESET -->
+
+    <div class="controls">
+
+        <button
+            class="reset-button"
+            id="resetButton">
+
+            🔄 AVERENO
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MPANDRESY
+===================================================== -->
+
+<div
+    class="winner"
+    id="winner">
+
+
+    <div class="winner-box">
+
+        <h1>
+            🏆 MPANDRESY !
+        </h1>
+
+        <p id="winnerText">
+        </p>
+
+        <button
+            class="winner-button"
+            id="againButton">
+
+            🔄 LALAO VAOVAO
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     COPYRIGHT
+===================================================== -->
+
+<footer class="copyright">
+
+    © 2026 Fanipazana Tavoahangy
+    — R. Harisetra Saronambola 
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   PARAMETRES
+===================================================== */
+
+const WIN_SCORE = 5;
+
+
+/*
+   Fotoana tsara indrindra:
+
+   650 ms hatramin'ny 900 ms.
+
+   Ny fotoana marina dia ovaina
+   isaky ny fanipazana.
+*/
+
+const GOOD_MIN = 650;
+const GOOD_MAX = 900;
+
+
+/*
+   Elanelana ekena manodidina
+   ny fotoana kendrena.
+
+   Raha mihoatra io elanelana io
+   dia tsy mahitsy ny tavoahangy.
+*/
+
+const ACCEPTANCE = 80;
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let playerNames = [
+    "MPILALAO 1",
+    "MPILALAO 2"
+];
+
+let scores = [0,0];
+
+let currentPlayer = 0;
+
+let idealTime = 780;
+
+let pressing = false;
+
+let pressStart = 0;
+
+let pressTimer = null;
+
+let gameLocked = false;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const startScreen =
+    document.getElementById(
+        "startScreen"
+    );
+
+const startButton =
+    document.getElementById(
+        "startButton"
+    );
+
+const player1Name =
+    document.getElementById(
+        "player1Name"
+    );
+
+const player2Name =
+    document.getElementById(
+        "player2Name"
+    );
+
+const player1Display =
+    document.getElementById(
+        "player1Display"
+    );
+
+const player2Display =
+    document.getElementById(
+        "player2Display"
+    );
+
+const launchButton =
+    document.getElementById(
+        "launchButton"
+    );
+
+const progressBar =
+    document.getElementById(
+        "progressBar"
+    );
+
+const pressText =
+    document.getElementById(
+        "pressText"
+    );
+
+const bottle =
+    document.getElementById(
+        "bottle"
+    );
+
+const result =
+    document.getElementById(
+        "result"
+    );
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+const timerInfo =
+    document.getElementById(
+        "timerInfo"
+    );
+
+const winner =
+    document.getElementById(
+        "winner"
+    );
+
+const winnerText =
+    document.getElementById(
+        "winnerText"
+    );
+
+
+/* =====================================================
+   CERCLE
+===================================================== */
+
+const CIRCLE_LENGTH = 471;
+
+progressBar.style.strokeDasharray =
+    CIRCLE_LENGTH;
+
+progressBar.style.strokeDashoffset =
+    CIRCLE_LENGTH;
+
+
+/* =====================================================
+   AUDIO
+===================================================== */
+
+let audioContext = null;
+
+
+function initAudio(){
+
+    if(!audioContext){
+
+        audioContext =
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+    }
+
+    if(
+        audioContext.state ===
+        "suspended"
+    ){
+
+        audioContext.resume();
+
+    }
+
+}
+
+
+/* =====================================================
+   SON LANCEMENT
+===================================================== */
+
+function playFlipSound(){
+
+    initAudio();
+
+    const now =
+        audioContext.currentTime;
+
+
+    const osc =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
+
+
+    osc.type =
+        "triangle";
+
+
+    osc.frequency.setValueAtTime(
+        130,
+        now
+    );
+
+
+    osc.frequency.exponentialRampToValueAtTime(
+        700,
+        now + .12
+    );
+
+
+    gain.gain.setValueAtTime(
+        .001,
+        now
+    );
+
+
+    gain.gain.exponentialRampToValueAtTime(
+        .3,
+        now + .03
+    );
+
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        now + .35
+    );
+
+
+    osc.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+
+    osc.start(now);
+
+    osc.stop(
+        now + .35
+    );
+
+}
+
+
+/* =====================================================
+   SON POSE
+===================================================== */
+
+function playLandSound(success){
+
+    initAudio();
+
+    const now =
+        audioContext.currentTime;
+
+
+    const osc =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
+
+
+    osc.type =
+        success
+        ? "sine"
+        : "square";
+
+
+    osc.frequency.setValueAtTime(
+        success ? 180 : 75,
+        now
+    );
+
+
+    osc.frequency.exponentialRampToValueAtTime(
+        success ? 60 : 35,
+        now + .2
+    );
+
+
+    gain.gain.setValueAtTime(
+        .001,
+        now
+    );
+
+
+    gain.gain.exponentialRampToValueAtTime(
+        .35,
+        now + .02
+    );
+
+
+    gain.gain.exponentialRampToValueAtTime(
+        .001,
+        now + .3
+    );
+
+
+    osc.connect(gain);
+
+    gain.connect(
+        audioContext.destination
+    );
+
+
+    osc.start(now);
+
+    osc.stop(
+        now + .3
+    );
+
+}
+
+
+/* =====================================================
+   FOTOANA KENDRENA
+===================================================== */
+
+function generateIdealTime(){
+
+    idealTime =
+        GOOD_MIN +
+        Math.random() *
+        (
+            GOOD_MAX -
+            GOOD_MIN
+        );
+
+}
+
+
+/* =====================================================
+   MANOMBOKA
+===================================================== */
+
+function startGame(){
+
+    playerNames[0] =
+        player1Name.value.trim()
+        ||
+        "MPILALAO 1";
+
+
+    playerNames[1] =
+        player2Name.value.trim()
+        ||
+        "MPILALAO 2";
+
+
+    scores = [0,0];
+
+    currentPlayer = 0;
+
+    gameLocked = false;
+
+
+    player1Display.textContent =
+        playerNames[0];
+
+    player2Display.textContent =
+        playerNames[1];
+
+
+    updateScore();
+
+    updatePlayer();
+
+    generateIdealTime();
+
+
+    startScreen.classList.add(
+        "hide"
+    );
+
+
+    initAudio();
+
+}
+
+
+/* =====================================================
+   FANINDRIANA
+===================================================== */
+
+function startPress(event){
+
+    event.preventDefault();
+
+
+    if(
+        gameLocked ||
+        pressing
+    ){
+
+        return;
+
+    }
+
+
+    pressing = true;
+
+    pressStart =
+        performance.now();
+
+
+    launchButton.classList.add(
+        "holding"
+    );
+
+
+    pressText.textContent =
+        "Tazomy...";
+
+
+    progressBar.style.strokeDashoffset =
+        CIRCLE_LENGTH;
+
+
+    pressTimer =
+        requestAnimationFrame(
+            updatePress
+        );
+
+}
+
+
+/* =====================================================
+   PROGRESSION CERCLE
+===================================================== */
+
+function updatePress(){
+
+    if(!pressing){
+
+        return;
+
+    }
+
+
+    const elapsed =
+        performance.now() -
+        pressStart;
+
+
+    /*
+       1200 ms = cercle feno.
+    */
+
+    const percent =
+        Math.min(
+            elapsed / 1200,
+            1
+        );
+
+
+    const offset =
+        CIRCLE_LENGTH *
+        (
+            1 - percent
+        );
+
+
+    progressBar.style.strokeDashoffset =
+        offset;
+
+
+    /*
+       Miova loko arakaraka ny
+       herin'ny fanindriana.
+    */
+
+    if(percent < .35){
+
+        progressBar.style.stroke =
+            "#00eaff";
+
+    }
+
+    else if(percent < .65){
+
+        progressBar.style.stroke =
+            "#00ff88";
+
+    }
+
+    else if(percent < .85){
+
+        progressBar.style.stroke =
+            "#ffe600";
+
+    }
+
+    else{
+
+        progressBar.style.stroke =
+            "#ff416c";
+
+    }
+
+
+    pressText.textContent =
+        (
+            elapsed / 1000
+        ).toFixed(2)
+        +
+        " s";
+
+
+    pressTimer =
+        requestAnimationFrame(
+            updatePress
+        );
+
+}
+
+
+/* =====================================================
+   FAMARANANA FANINDRIANA
+===================================================== */
+
+function endPress(event){
+
+    if(event){
+
+        event.preventDefault();
+
+    }
+
+
+    if(!pressing){
+
+        return;
+
+    }
+
+
+    pressing = false;
+
+
+    cancelAnimationFrame(
+        pressTimer
+    );
+
+
+    launchButton.classList.remove(
+        "holding"
+    );
+
+
+    const duration =
+        performance.now() -
+        pressStart;
+
+
+    pressText.textContent =
+        "Lasa...";
+
+
+    launchBottle(
+        duration
+    );
+
+}
+
+
+/* =====================================================
+   LANCEMENT
+===================================================== */
+
+function launchBottle(duration){
+
+    if(gameLocked){
+
+        return;
+
+    }
+
+
+    gameLocked = true;
+
+
+    playFlipSound();
+
+
+    /*
+       Hamarino ny elanelana.
+
+       Raha ao anatin'ny 80 ms
+       amin'ny fotoana kendrena:
+
+       SUCCESS = 0°.
+
+       Raha tsy izany:
+
+       PERDU.
+    */
+
+    const difference =
+        Math.abs(
+            duration -
+            idealTime
+        );
+
+
+    const success =
+        difference <= ACCEPTANCE;
+
+
+    let finalAngle;
+
+
+    if(success){
+
+        /*
+           TENA ZAVA-DEHIBE:
+
+           Ny tavoahangy mpandresy
+           dia 0° marina.
+        */
+
+        finalAngle = 0;
+
+    }
+
+    else{
+
+        /*
+           Raha diso ny fotoana,
+           dia miteraka angle hafa.
+        */
+
+        const error =
+            Math.min(
+                difference,
+                500
+            );
+
+
+        finalAngle =
+            Math.max(
+                8,
+                Math.min(
+                    75,
+                    error / 4
+                )
+            );
+
+
+        /*
+           Haingana loatra.
+        */
+
+        if(
+            duration < 300
+        ){
+
+            finalAngle = -65;
+
+        }
+
+
+        /*
+           Ela loatra.
+        */
+
+        if(
+            duration > 1100
+        ){
+
+            finalAngle = 65;
+
+        }
+
+    }
+
+
+    animateBottle(
+        finalAngle,
+        success
+    );
+
+}
+
+
+/* =====================================================
+   ANIMATION TAVOAHANGY
+===================================================== */
+
+function animateBottle(
+    finalAngle,
+    success
+){
+
+    const rotation =
+        success
+        ? 720
+        : (
+            finalAngle > 0
+            ? 700
+            : -700
+        );
+
+
+    const animation =
+        bottle.animate(
+
+            [
+
+                {
+                    transform:
+                    `
+                    translateX(-50%)
+                    rotate(0deg)
+                    `
+                },
+
+
+                {
+
+                    transform:
+                    `
+                    translate(
+                        -50%,
+                        -190px
+                    )
+                    rotate(
+                        ${rotation / 2}deg
+                    )
+                    `,
+
+                    offset:.5
+
+                },
+
+
+                {
+
+                    transform:
+                    `
+                    translateX(-50%)
+                    rotate(
+                        ${rotation + finalAngle}deg
+                    )
+                    `
+
+                }
+
+            ],
+
+            {
+
+                duration:1500,
+
+                easing:
+                    "cubic-bezier(.2,.7,.3,1)",
+
+                fill:"forwards"
+
+            }
+
+        );
+
+
+    animation.finished.then(
+        function(){
+
+            finishBottle(
+                finalAngle,
+                success
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   VALIDER
+===================================================== */
+
+function finishBottle(
+    finalAngle,
+    success
+){
+
+    playLandSound(
+        success
+    );
+
+
+    if(success){
+
+        /*
+           Force absolue à 0°.
+        */
+
+        bottle.style.transform =
+            `
+            translateX(-50%)
+            rotate(0deg)
+            `;
+
+
+        result.textContent =
+            "✨ MIJORO TANTERAKA !";
+
+
+        result.style.color =
+            "#00ffb7";
+
+
+        result.classList.add(
+            "show"
+        );
+
+
+        scores[
+            currentPlayer
+        ]++;
+
+
+        updateScore();
+
+
+        if(
+            scores[
+                currentPlayer
+            ] >= WIN_SCORE
+        ){
+
+            setTimeout(
+                showWinner,
+                900
+            );
+
+            return;
+
+        }
+
+    }
+
+    else{
+
+        bottle.style.transform =
+            `
+            translateX(-50%)
+            rotate(${finalAngle}deg)
+            `;
+
+
+        result.textContent =
+            "💥 LAVO !";
+
+
+        result.style.color =
+            "#ff416c";
+
+
+        result.classList.add(
+            "show"
+        );
+
+    }
+
+
+    setTimeout(
+        nextPlayer,
+        1400
+    );
+
+}
+
+
+/* =====================================================
+   JOUEUR MANARAKA
+===================================================== */
+
+function nextPlayer(){
+
+    currentPlayer =
+        currentPlayer === 0
+        ? 1
+        : 0;
+
+
+    updatePlayer();
+
+    generateIdealTime();
+
+
+    bottle.style.transform =
+        `
+        translateX(-50%)
+        rotate(0deg)
+        `;
+
+
+    result.classList.remove(
+        "show"
+    );
+
+
+    progressBar.style.strokeDashoffset =
+        CIRCLE_LENGTH;
+
+
+    progressBar.style.stroke =
+        "#00eaff";
+
+
+    pressText.textContent =
+        "Vonona";
+
+
+    timerInfo.textContent =
+        "Tsindrio ary tazomy kely...";
+
+
+    gameLocked = false;
+
+}
+
+
+/* =====================================================
+   JOUEUR ACTIF
+===================================================== */
+
+function updatePlayer(){
+
+    document
+        .getElementById("p1")
+        .classList.toggle(
+            "active",
+            currentPlayer === 0
+        );
+
+
+    document
+        .getElementById("p2")
+        .classList.toggle(
+            "active",
+            currentPlayer === 1
+        );
+
+
+    message.textContent =
+        "Anjaran'i "
+        +
+        playerNames[
+            currentPlayer
+        ];
+
+}
+
+
+/* =====================================================
+   SCORE
+===================================================== */
+
+function updateScore(){
+
+    document.getElementById(
+        "score1"
+    ).textContent =
+        scores[0];
+
+
+    document.getElementById(
+        "score2"
+    ).textContent =
+        scores[1];
+
+}
+
+
+/* =====================================================
+   MPANDRESY
+===================================================== */
+
+function showWinner(){
+
+    winnerText.textContent =
+        "🏆 "
+        +
+        playerNames[
+            currentPlayer
+        ]
+        +
+        " no MPANDRESY ! Isa : "
+        +
+        scores[
+            currentPlayer
+        ];
+
+
+    winner.classList.add(
+        "show"
+    );
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetGame(){
+
+    scores = [0,0];
+
+    currentPlayer = 0;
+
+    gameLocked = false;
+
+    pressing = false;
+
+
+    cancelAnimationFrame(
+        pressTimer
+    );
+
+
+    updateScore();
+
+    updatePlayer();
+
+    generateIdealTime();
+
+
+    result.classList.remove(
+        "show"
+    );
+
+
+    winner.classList.remove(
+        "show"
+    );
+
+
+    bottle.style.transform =
+        `
+        translateX(-50%)
+        rotate(0deg)
+        `;
+
+
+    progressBar.style.strokeDashoffset =
+        CIRCLE_LENGTH;
+
+
+    progressBar.style.stroke =
+        "#00eaff";
+
+
+    pressText.textContent =
+        "Vonona";
+
+}
+
+
+/* =====================================================
+   EVENEMENTS TACTILES
+===================================================== */
+
+launchButton.addEventListener(
+    "pointerdown",
+    startPress
+);
+
+launchButton.addEventListener(
+    "pointerup",
+    endPress
+);
+
+launchButton.addEventListener(
+    "pointercancel",
+    endPress
+);
+
+launchButton.addEventListener(
+    "pointerleave",
+    function(event){
+
+        /*
+           Tsy tapahana rehefa mivoaka kely
+           ny doigt mba tsy hahavery
+           accidentellement.
+        */
+
+    }
+);
+
+
+/* =====================================================
+   CLAVIER
+===================================================== */
+
+launchButton.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.code ===
+            "Space"
+        ){
+
+            startPress(event);
+
+        }
+
+    }
+);
+
+
+launchButton.addEventListener(
+    "keyup",
+    function(event){
+
+        if(
+            event.code ===
+            "Space"
+        ){
+
+            endPress(event);
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   BOUTONS
+===================================================== */
+
+startButton.addEventListener(
+    "click",
+    startGame
+);
+
+
+document
+    .getElementById("resetButton")
+    .addEventListener(
+        "click",
+        resetGame
+    );
+
+
+document
+    .getElementById("againButton")
+    .addEventListener(
+        "click",
+        resetGame
+    );
+
+
+/* =====================================================
+   PARTICULES
+===================================================== */
+
+const particles =
+    document.getElementById(
+        "particles"
+    );
+
+
+for(
+    let i=0;
+    i<45;
+    i++
+){
+
+    const p =
+        document.createElement(
+            "div"
+        );
+
+
+    p.className =
+        "particle";
+
+
+    p.style.left =
+        Math.random()*100
+        + "%";
+
+
+    p.style.animationDelay =
+        Math.random()*7
+        + "s";
+
+
+    p.style.animationDuration =
+        (
+            5 +
+            Math.random()*7
+        )
+        + "s";
+
+
+    particles.appendChild(
+        p
+    );
+
+}
+
+
+/* =====================================================
+   ENTER POUR COMMENCER
+===================================================== */
+
+player2Name.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key ===
+            "Enter"
+        ){
+
+            startGame();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
